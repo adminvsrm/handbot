@@ -1,3 +1,28 @@
+# HandBot · Mô phỏng đôi tay robot 3D
+
+[**Mã nguồn mô phỏng**](simulator/) · Three.js · WebGL 2 · Giao diện tiếng Việt
+
+Hai tay chuyền đĩa qua lại trong 12 giây. Dừng ở giây 3 hoặc 9 để xem cả hai tay cùng giữ đĩa. Chọn **Hai tay**, **Tay trái** hoặc **Tay phải** để xem từng khớp khi khép và mở ngón. Kéo để xoay, cuộn hoặc chụm để thu phóng.
+
+Dùng Node.js 22+ và npm từ thư mục gốc của kho.
+
+```sh
+cd simulator
+npm ci
+npm test
+npm run build
+```
+
+Mở `simulator/HandBot.html` bằng trình duyệt hỗ trợ WebGL 2. Sau khi tạo, tệp chạy ngoại tuyến. Nếu thiết bị bật chế độ giảm chuyển động, bấm **Phát** để bắt đầu.
+
+- [hand.mjs](simulator/hand.mjs) dựng vỏ, khớp, đốt ngón và đĩa.
+- [motion.mjs](simulator/motion.mjs) tính tư thế và điểm chuyển giao theo thời gian.
+- [scene.mjs](simulator/scene.mjs) điều khiển cảnh, camera và phát lại.
+
+Đây là mô phỏng động học theo quỹ đạo đặt trước. Tỷ lệ khép thể hiện tiến độ động tác. Mô hình chưa tính lực, ma sát hoặc va chạm và chạy độc lập với NORA bên dưới.
+
+---
+
 # NORA: Neural Orchestrator for Robotics Autonomy
 
 🎤 Announcing NORA-1.5: the new VLA model from the NORA family, achieving SOTA performance on several benchmarks. Check it out here: [https://declare-lab.github.io/nora-1.5](https://declare-lab.github.io/nora-1.5)

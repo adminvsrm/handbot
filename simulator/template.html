@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HandBot · Mô phỏng đổi tay</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f8;color:#132743;font:15px Arial,sans-serif;--blue:#155bea}
+main{height:100dvh;min-height:470px;display:flex;flex-direction:column}
+header,footer,nav,section,.row{display:flex;align-items:center;gap:12px}
+header{padding:16px 4%;border-bottom:1px solid #ced8e4;background:white}
+strong{font-size:23px;letter-spacing:-1px}
+header span{border-left:1px solid #ced8e4;padding-left:14px}
+nav{margin-left:auto;background:#edf2f7;border-radius:12px;padding:4px;gap:2px}
+button,select{font:600 14px Arial;color:inherit;background:#eef3fa;border:none;border-radius:9px;padding:11px 15px;cursor:pointer}
+button:hover,select:hover{background:#dce8fd}
+nav button[aria-pressed=true],#play{background:var(--blue);color:white}
+article{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at center,#fff,#e4ebf4)}
+canvas{width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+aside{position:absolute;top:6%;left:4%;pointer-events:none}
+small,output{font:bold 12px monospace;color:#516581;letter-spacing:1px}
+small{color:var(--blue)}
+h1{font-size:clamp(21px,3vw,40px);margin:6px 0;letter-spacing:-.04em}
+section{position:absolute;right:4%;top:6%;gap:5px}
+section button{background:white;font-size:19px;padding:8px;width:40px}
+.row{position:absolute;bottom:5%;left:4%;right:4%;justify-content:space-between;color:#475c77;font-size:13px;pointer-events:none}
+b{color:var(--blue)}
+footer{background:white;padding:20px 4%;border-top:1px solid #d7e0ec}
+input{flex:1;min-width:40px;accent-color:var(--blue);cursor:pointer}
+#play{min-width:110px}
+@media(max-width:700px){
+header,footer{flex-wrap:wrap;gap:7px;padding:10px 4%}
+nav{width:100%}nav button{flex:1;padding:9px 3px}
+.row span{display:none}aside,section{top:4%}input{order:-1;flex-basis:100%}
+output{margin-left:auto;font-size:11px;letter-spacing:0}
+button,select{padding:10px}#play{min-width:88px}
+}
+@media(max-height:520px) and (orientation:landscape){
+main{min-height:310px}header,footer{padding:4px 2%;flex-wrap:nowrap}
+nav{width:auto}header span,.row span{display:none}input{flex-basis:auto;order:0}
+h1{font-size:17px}aside,section{top:2%}section button{width:32px;padding:4px}
+}
+</style>
+<main>
+<header><svg width="34" height="34" viewBox="0 0 34 34" fill="none"><rect width="34" height="34" rx="10" fill="#155bea"/><path stroke="white" stroke-width="3" d="M9 8v18m16-18v18M9 17h16m-8-8v5m0 6v5"/></svg><strong>HandBot</strong><span>Mô phỏng 3D</span>
+<nav><button aria-pressed="true">Đổi tay</button><button>Hai tay</button><button>Tay trái</button><button>Tay phải</button></nav></header>
+<article><canvas aria-label="Mô hình bàn tay robot"></canvas>
+<aside><small id="direction"></small><h1></h1></aside>
+<section><button id="minus" aria-label="Thu nhỏ">−</button><button id="plus" aria-label="Phóng to">+</button><button id="home" title="Góc nhìn ban đầu" aria-label="Góc nhìn ban đầu">⌂</button></section>
+<div class="row"><div id="left"></div><span>Kéo để xoay · Cuộn hoặc chụm để thu phóng</span><div id="right"></div></div>
+</article>
+<footer><button id="play">Tạm dừng</button><button id="reset" aria-label="Về đầu" title="Về đầu">↺</button><input type="range" min="0" max="12" step=".01" value="0" aria-label="Thời gian"><output></output>
+<select aria-label="Tốc độ"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>1.5×</option><option>2×</option></select></footer>
+</main>
+<!-- app -->
+</html>
